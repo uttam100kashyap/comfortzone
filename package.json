@@ -1,0 +1,14 @@
+{
+  "name": "comfortzone",
+  "version": "1.0.0",
+  "description": "ComfortZone Hotel Listing Platform",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd src && npm start",
+    "install-all": "npm install && cd server && npm install && cd ../src && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

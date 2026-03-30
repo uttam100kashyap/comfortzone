@@ -1,0 +1,102 @@
+/* Full screen center layout */
+.booking-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  padding: 20px;
+}
+
+/* Glassmorphism card */
+.booking-card {
+  width: 450px;
+  padding: 30px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fadeIn 0.8s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Input groups */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 15px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* Inputs */
+.input-group input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+.input-group input::placeholder {
+  color: #ececec;
+}
+
+/* Hover/Focus effect */
+.input-group input:focus {
+  background: rgba(255,255,255,0.4);
+  transform: scale(1.02);
+}
+
+/* 2 inputs in one row */
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+.half {
+  flex: 1;
+}
+
+/* Book button */
+.book-btn {
+  width: 100%;
+  padding: 14px;
+  background: #ff4b2b;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #ff6a4a;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,325 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 500;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-topbar {
+  border-bottom: 1px solid rgba(255, 249, 242, 0.12);
+}
+
+.navbar-topbar-inner {
+  min-height: 2.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-topbar-left,
+.navbar-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-transparent .navbar-topbar {
+  background: rgba(10, 22, 18, 0.18);
+  color: rgba(255, 249, 242, 0.84);
+}
+
+.navbar-solid .navbar-topbar {
+  background: var(--pine);
+  color: rgba(255, 249, 242, 0.86);
+}
+
+.topbar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 249, 242, 0.12);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.topbar-copy,
+.navbar-topbar-right a {
+  font-size: 0.82rem;
+  color: inherit;
+}
+
+.navbar-main {
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar-main-inner {
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar-transparent .navbar-main {
+  background: rgba(10, 22, 18, 0.08);
+  border-bottom: 1px solid rgba(255, 249, 242, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.navbar-solid {
+  box-shadow: 0 16px 40px rgba(13, 31, 24, 0.1);
+}
+
+.navbar-solid .navbar-main {
+  background: rgba(255, 251, 246, 0.95);
+  border-bottom: 1px solid rgba(18, 55, 42, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pine), var(--evergreen));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.logo-icon span {
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.logo-text strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.logo-text span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.navbar-transparent .logo-text strong,
+.navbar-transparent .logo-text span,
+.navbar-transparent .nav-link,
+.navbar-transparent .mobile-menu-btn {
+  color: rgba(255, 249, 242, 0.96);
+}
+
+.navbar-solid .logo-text strong,
+.navbar-solid .nav-link,
+.navbar-solid .mobile-menu-btn {
+  color: var(--pine);
+}
+
+.navbar-solid .logo-text span {
+  color: var(--slate);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.nav-link {
+  border: none;
+  background: transparent;
+  padding: 0.75rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 249, 242, 0.14);
+  transform: translateY(-1px);
+}
+
+.navbar-solid .nav-link:hover {
+  background: rgba(18, 55, 42, 0.08);
+}
+
+.nav-link-highlight {
+  background: rgba(201, 110, 75, 0.14);
+  color: var(--terracotta) !important;
+}
+
+.navbar-right,
+.navbar-auth-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.navbar-user {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 12.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 251, 246, 0.94);
+  border: 1px solid rgba(18, 55, 42, 0.08);
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.user-avatar,
+.dropdown-avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pine), var(--evergreen));
+  color: white;
+  font-weight: 700;
+}
+
+.user-summary {
+  flex: 1;
+  display: grid;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.user-role {
+  font-size: 0.72rem;
+  color: var(--slate);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  right: 0;
+  width: 18rem;
+  border-radius: 1.4rem;
+  background: rgba(255, 251, 246, 0.98);
+  border: 1px solid rgba(18, 55, 42, 0.08);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  background: linear-gradient(180deg, rgba(231, 241, 236, 0.9), rgba(255, 251, 246, 0.95));
+}
+
+.dropdown-name {
+  color: var(--pine);
+  font-weight: 600;
+}
+
+.dropdown-email {
+  font-size: 0.84rem;
+  color: var(--slate);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: rgba(18, 55, 42, 0.08);
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  border: none;
+  background: transparent;
+  color: var(--pine);
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.dropdown-item:hover {
+  background: rgba(18, 55, 42, 0.05);
+}
+
+.dropdown-logout {
+  color: #9b3529;
+}
+
+.mobile-menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+}
+
+.mobile-menu {
+  background: rgba(255, 251, 246, 0.98);
+  border-bottom: 1px solid rgba(18, 55, 42, 0.08);
+  box-shadow: 0 20px 40px rgba(13, 31, 24, 0.08);
+}
+
+.mobile-link {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-top: 1px solid rgba(18, 55, 42, 0.07);
+  background: transparent;
+  color: var(--pine);
+  font-size: 0.96rem;
+}
+
+.mobile-logout {
+  color: #9b3529;
+}
+
+@media (max-width: 980px) {
+  .topbar-copy,
+  .navbar-links,
+  .navbar-auth-btns,
+  .navbar-user {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .navbar-topbar-right {
+    display: none;
+  }
+
+  .navbar-topbar {
+    display: none;
+  }
+}
