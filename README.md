@@ -2,11 +2,11 @@
 
 ComfortZone is a full-stack hotel discovery and booking platform built with React, Node.js, Express, and MongoDB.
 
-The project now includes:
-- a warmer boutique-travel UI refresh
-- photo-led landing sections and lightweight motion
-- a working local frontend/backend setup in VS Code
-- safer GitHub-ready environment examples
+The project includes:
+- a React frontend for hotel search and booking
+- a Node.js/Express backend API
+- MongoDB Atlas for users, hotels, and bookings
+- a working local setup for VS Code
 
 ## Stack
 
@@ -28,17 +28,21 @@ comfortzone/
 |   |-- routes/
 |   |-- .env.example
 |   `-- package.json
-|-- src/                      # CRA app package
+`-- src/                      # React frontend package
 |   |-- package.json
 |   |-- public/
-|   |-- src/                  # active frontend source
+|   |-- src/                  # active React source code
 |   |   |-- components/
 |   |   |-- context/
 |   |   |-- pages/
-|   |   `-- utils/
+|   |   |-- utils/
+|   |   |-- App.js
+|   |   `-- index.js
 |   `-- .env.example
-`-- hotel-booking/            # separate Vite experiment kept in repo
 ```
+
+Note: the outer `src/` folder is the frontend project folder. The inner `src/src/`
+folder is the normal React source folder used by Create React App.
 
 ## Local Setup
 
@@ -81,7 +85,7 @@ The frontend package proxies `/api` requests to the backend during development.
 ## Notes
 
 - The active frontend source lives in `src/src`.
-- `hotel-booking/` is a separate Vite app and is not required for the main ComfortZone flow.
+- The backend source lives in `server`.
 - Never commit real credentials. Use `server/.env.example` and `src/.env.example` as templates.
 
 ## Suggested Next Steps
