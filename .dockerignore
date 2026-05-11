@@ -1,0 +1,9 @@
+node_modules
+server/node_modules
+src/node_modules
+src/build
+server/.env
+src/.env
+.env
+.git
+*.log
