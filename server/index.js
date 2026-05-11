@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const fs = require('fs');
 const path = require('path');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
@@ -29,8 +30,16 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-if (process.env.NODE_ENV === 'production') {
-  const clientBuildPath = path.join(__dirname, '..', 'src', 'build');
+app.get('/health', (req, res) => {
+  res.json({
+    success: true,
+    message: 'ComfortZone API is running',
+    database: dbReady ? 'connected' : 'connecting'
+  });
+});
+
+const clientBuildPath = path.join(__dirname, '..', 'src', 'build');
+if (fs.existsSync(path.join(clientBuildPath, 'index.html'))) {
   app.use(express.static(clientBuildPath));
   app.get('*', (req, res) => {
     res.sendFile(path.join(clientBuildPath, 'index.html'));

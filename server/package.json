@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
+    "build": "npm install --prefix ../src && npm run build --prefix ../src",
     "dev": "nodemon index.js"
   },
   "dependencies": {
