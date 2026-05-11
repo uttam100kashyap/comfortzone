@@ -8,6 +8,7 @@ const errorHandler = require('./middleware/errorHandler');
 dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
+let dbReady = false;
 
 app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:3000',
@@ -21,7 +22,11 @@ app.use('/api/hotels', require('./routes/hotelRoutes'));
 app.use('/api/bookings', require('./routes/bookingRoutes'));
 
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'ComfortZone API is running' });
+  res.json({
+    success: true,
+    message: 'ComfortZone API is running',
+    database: dbReady ? 'connected' : 'connecting'
+  });
 });
 
 if (process.env.NODE_ENV === 'production') {
@@ -39,13 +44,20 @@ app.use('*', (req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
+const HOST = '0.0.0.0';
 
 const startServer = async () => {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`ComfortZone Server running on http://localhost:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`ComfortZone Server running on http://${HOST}:${PORT}`);
     console.log(`API available at http://localhost:${PORT}/api`);
   });
+
+  try {
+    await connectDB();
+    dbReady = true;
+  } catch (error) {
+    console.error(`MongoDB startup connection failed: ${error.message}`);
+  }
 };
 
 startServer();

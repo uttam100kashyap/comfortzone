@@ -28,7 +28,7 @@ const connectDB = async () => {
   }
 
   console.error(`MongoDB Connection Error: ${lastError.message}`);
-  process.exit(1);
+  throw lastError;
 };
 
 module.exports = connectDB;
