@@ -7,7 +7,7 @@ COPY server/package*.json ./server/
 COPY src/package*.json ./src/
 
 RUN npm ci --prefix server
-RUN npm ci --prefix src
+RUN npm install --prefix src
 
 COPY server ./server
 COPY src ./src
