@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "ComfortZone Hotel Listing Platform",
   "scripts": {
+    "start": "node server/index.js",
+    "build": "npm install --prefix server && npm install --prefix src && npm run build --prefix src",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "server": "cd server && npm run dev",
     "client": "cd src && npm start",
